@@ -1,0 +1,499 @@
+/* 1. RESET E CONFIGURAÇÃO GERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body, html {
+    width: 100%;
+    font-family: 'Roboto', sans-serif;
+    background-color: #fcfcf7;
+}
+
+/* 2. HEADER (MENU) */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 50px;
+    background-color: #fcfcf7;
+    height: 80px; 
+    border-bottom: 4px solid #008181; /* Linha verde escura */
+    position: relative;
+    z-index: 20;
+}
+
+.img-logo-topo {
+    height: 85px;
+    width: auto;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #008181;
+    font-weight: 700;
+    margin: 0 15px;
+    font-size: 0.9rem;
+    text-transform: capitalize;
+}
+
+.nav-icons {
+    display: flex;
+    gap: 20px;
+    color: #008181;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
+
+/* 3. HERO BANNER (A SEÇÃO DA FOTO - SEM ESPAÇOS BRANCOS) */
+.hero-banner {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    line-height: 0;      /* Remove qualquer espaço fantasma de texto abaixo da imagem */
+    display: block;
+    margin-top: 50px;
+}
+
+/* A imagem de fundo ocupando toda a largura perfeitamente */
+.img-vini-ronaldinho {
+    width: 100%;
+    height: auto;
+    display: block;      /* Transforma em bloco eliminando o espaço em branco inferior */
+    margin: 0;
+    padding: 0;
+}
+
+/* 4. ELEMENTOS SOBREPOSTOS (Alinhados perfeitamente no centro da imagem) */
+.elementos-sobrepostos {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+}
+
+/* O Boneco Branco centralizado acima da palavra Dórion */
+.boneco-branco {
+    width: 300px;        /* Define uma largura máxima para a imagem não quebrar o layout */
+    height: auto;    
+    position: relative;
+    left: -180px;
+    top: 80px;       /* Mantém a proporção da imagem */
+}
+
+
+.brand-logo-white h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 8vw, 90px);
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: -2px;
+    text-align: center;
+    text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.4); /* Sombra leve para destacar no fundo */
+}
+
+/* 5. RESPONSIVIDADE */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .navbar {
+        padding: 0 20px;
+    }
+    .boneco-branco {
+        width: 80px;
+    }
+}
+
+/* 2. Barra de Benefícios (Topo do Rodapé) */
+.footer-beneficios {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 10px 20px;
+    height: 200px;
+}
+
+.beneficio-item {
+    display: flex;
+    align-items: center;
+    margin: 10px;
+}
+
+.beneficio-icone {
+    font-size: 1.8rem;
+    margin-right: 12px;
+}
+
+.beneficio-texto h3 {
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin: 0 0 2px 0;
+    letter-spacing: 0.5px;
+    color: #1a1a1a;
+}
+
+.beneficio-texto p {
+    font-size: 0.75rem;
+    color: #666666; /* Cinza intermediário para descrição */
+    margin: 0;
+}
+
+.beneficio-texto a {
+    font-size: 0.7rem;
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* Linha divisória horizontal sutil */
+.footer-linha {
+    border: 0;
+    border-top: 1px solid #e5e5e5;
+    margin: 20px 0;
+}
+
+/* 3. Organização das Colunas de Links (Meio do Rodapé) */
+.footer-conteudo {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.footer-coluna {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 25px;
+    min-width: 160px;
+}
+
+.footer-coluna h4 {
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+    color: #1a1a1a; /* Títulos das colunas em preto */
+}
+
+.footer-coluna a {
+    color: #555555; /* Links em cinza escuro */
+    text-decoration: none;
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+    transition: color 0.2s ease;
+}
+
+/* Quando passa o mouse, o link fica totalmente preto */
+.footer-coluna a:hover {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* 4. Estilização da Coluna Central (Atendimento) */
+.coluna-central .btn-duvidas {
+    background-color: #1a1a1a; /* Invertido: Botão preto com texto branco para dar destaque */
+    color: #ffffff;
+    padding: 10px 24px;
+    border-radius: 20px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-decoration: none;
+    margin-bottom: 20px;
+    display: inline-block;
+}
+
+.coluna-central .btn-duvidas:hover {
+    background-color: #333333;
+}
+
+.footer-texto-destaque {
+    font-size: 0.8rem;
+    color: #1a1a1a;
+    font-weight: 700;
+}
+
+/* 5. Estilização da Direita (Redes Sociais e App) */
+.redes-sociais {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.rede-icon {
+    font-size: 1.4rem;
+    text-decoration: none;
+}
+
+.app-download {
+    display: flex;
+    align-items: center;
+}
+
+.icone-celular {
+    font-size: 1.8rem;
+    margin-right: 8px;
+}
+
+.app-texto p {
+    font-size: 0.75rem;
+    margin: 0;
+    color: #1a1a1a;
+}
+
+.app-texto a {
+    font-size: 0.7rem;
+    color: #555555;
+}
+
+/* 6. Barra de Cookies (Base do Rodapé) */
+.barra-cookies {
+    background-color: #f5f5f5; /* Fundo cinza bem clarinho para destacar a barra de cookies */
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 15px;
+    border-top: 1px solid #e5e5e5;
+}
+
+.barra-cookies p {
+    font-size: 0.72rem;
+    color: #333333;
+    margin: 0;
+}
+
+.barra-cookies a {
+    color: #000000;
+    text-decoration: underline;
+}
+
+/* Botão quadrado de fechar cookies */
+.btn-cookies {
+    background-color: transparent;
+    border: 1px solid #1a1a1a;
+    color: #1a1a1a;
+    padding: 6px 14px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
+}
+
+.btn-cookies:hover {
+    background-color: #1a1a1a;
+    color: #ffffff;
+}
+
+/* 7. Responsividade */
+@media (max-width: 768px) {
+    .footer-beneficios {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 30px;
+    }
+    
+    .footer-conteudo {
+        flex-direction: column;
+        padding-left: 30px;
+    }
+    
+    .footer-coluna {
+        width: 100%;
+    }
+    
+    .barra-cookies {
+        flex-direction: column;
+        text-align: center;
+        padding: 15px;
+    }
+}
+
+.container-vitrine {
+    display: grid !important;
+    grid-template-columns: repeat(3, 1fr);
+    position: relative;
+    text-align: center;
+    justify-content: center;
+    justify-items: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centraliza horizontalmente */
+    
+    /* ADICIONE ESSA LINHA: */
+    margin-top: 50px; /* Altere o valor em px para o tamanho do espaço que você desejar */
+}
+
+.card-produto {
+    display: flex; /* Mudado de grid para flex para alinhar o conteúdo verticalmente */
+    flex-direction: column; /* Alinha a imagem, o título e o preço em linha vertical */
+    align-items: center; /* Centraliza horizontalmente o texto e o wrapper */
+    box-sizing: border-box;
+    width: 320px; /* Ajustado para bater com o tamanho da caixa cinza da imagem */
+    text-align: center;
+}
+
+/* O quadrado cinza de fundo que envolve o sapato */
+.produto-imagem-wrapper {
+    background-color: #f1f1f1;
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 320px;
+    width: 320px;
+    margin-bottom: 15px;
+    box-sizing: border-box;
+}
+
+/* Garante que a imagem se ajuste perfeitamente e fique centralizada */
+.produto-imagem-wrapper img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Nome do produto abaixo da caixa */
+.produto-info h3 {
+    font-family: 'Roboto', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #000000;
+    margin: 0 0 5px 0;
+}
+
+/* Preço do produto */
+.produto-info .produto-preco {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    color: #444444;
+    margin: 0;
+}
+
+/* Ajuste automático para telas menores (Tablets e Celulares) */
+@media (max-width: 1050px) { /* Ajustei o ponto de quebra para acomodar os blocos de 320px */
+    .container-vitrine {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 700px) {
+    .container-vitrine {
+        grid-template-columns: 1fr;
+        margin: 40px auto;
+    }
+}
+
+/* Centraliza o card inteiro na página */
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #fafbf7; /* Tom de fundo bem claro puxado para o bege/verde */
+    font-family: 'Arial', sans-serif; /* Troque pela fonte do seu projeto */
+}
+
+/* O quadrado branco com a borda verde */
+.login-card {
+    background-color: #ffffff;
+    border: 3px solid #167a7e; /* Cor verde azulada idêntica */
+    border-radius: 30px; /* Bordas bem arredondadas */
+    padding: 40px 50px;
+    width: 100%;
+    max-width: 550px; /* Controla a largura máxima do card */
+    height: 550px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Título "Entrar" */
+.login-card h2 {
+    color: #167a7e;
+    font-size: 2.5rem;
+    margin-top: 0;
+    margin-bottom: 30px;
+    font-weight: bold;
+}
+
+/* Estrutura de cada campo (Label + Input) */
+.input-group {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 60px;
+}
+
+/* Texto acima dos inputs (E-mail* / Senha*) */
+.input-group label {
+    color: #167a7e;
+    font-weight: bold;
+    font-size: 0.95rem;
+    margin-bottom: 5px;
+}
+
+/* As caixas de texto */
+.input-group input {
+    width: 100%;
+    height: 40px;
+    border: 2px solid #167a7e;
+    border-radius: 6px;
+    padding: 0 10px;
+    box-sizing: border-box;
+    outline: none;
+    color: #333;
+    font-size: 1rem;
+}
+
+/* Botão "Entrar" (Estilo pílula) */
+.btn-entrar {
+    background-color: #167a7e;
+    color: #ffffff;
+    border: none;
+    border-radius: 50px; /* Deixa o botão em formato de pílula */
+    padding: 12px 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 15px;
+    margin-bottom: 25px;
+    transition: background 0.2s ease;
+}
+
+.btn-entrar:hover {
+    background-color: #115d60; /* Efeito de destaque ao passar o mouse */
+}
+
+/* Texto de rodapé "Não possui uma conta? Cadastrar." */
+.cadastro-link {
+    color: #167a7e;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.cadastro-link a {
+    color: #167a7e;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.cadastro-link a:hover {
+    text-decoration: underline;
+}
